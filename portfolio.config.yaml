@@ -5,12 +5,12 @@
 # ╚══════════════════════════════════════════════════════════════════════╝
 
 # ── Identity ───────────────────────────────────────────── (required) ──
-name: "Alex Rivera"
-title: "Full-Stack Engineer"
+name: "Navneet Kaur"
+title: "SAP BTP Architect"
 tagline: "I build thoughtful software that scales."
-email: "alex@example.com"
+email: "nk@gmail.com"
 phone: ""                    # Optional — e.g. "+1 (555) 000-1234". Shown in contact section and resume.
-location: "San Francisco, CA"
+location: "GTA, Ontario"
 avatarUrl: ""
 # How to add a profile photo (free, no extra account needed):
 #   1. Go to your GitHub repo → click "Add file" → "Upload files"
@@ -38,7 +38,7 @@ openToWork: true         # Shows "Open to Opportunities" banner when true
 
 # ── Theme ──────────────────────────────────────────────────────────────
 defaultTheme: "system"   # Options: light | dark | system
-colorPreset: "indigo"    # Options: indigo | emerald | rose | amber | ocean | slate | custom
+colorPreset: "rose"    # Options: indigo | emerald | rose | amber | ocean | slate | custom
 
 resumeTheme:
   twoColumn: "indigo"    # Accent color for the two-column resume layout
@@ -55,22 +55,22 @@ sections:
   - { id: education,      show: true  }
   - { id: certifications, show: true  }
   - { id: publications,   show: false }
-  - { id: testimonials,   show: true  }
+  - { id: testimonials,   show: false  }
   - { id: contact,        show: true  }
 
 # ── Social links ───────────────────────────── (leave blank to hide) ───
 social:
-  github:   "https://github.com/yourusername"
-  linkedin: "https://linkedin.com/in/yourusername"
+  github:   "https://github.com/nkaur1311"
+  linkedin: "https://linkedin.com/in/nkaur1311"
   twitter:  ""
   website:  ""
 
 # ── About ──────────────────────────────────────────────────────────────
 # Use | for multi-line text. Indent each line by 2 spaces.
 about: |
-  I'm a full-stack engineer with 5+ years of experience building products
-  that people love. I specialize in React, Node.js, and distributed systems.
-  When I'm not coding, I'm hiking trails or experimenting with new coffee
+  I'm a SAP BTP Architect with 13+ years of experience building SAP BTP 
+  Platforms. I specialize in Node.js, Javascript, Python and distributed
+  systems. When I'm not coding, I'm hiking trails or experimenting with new coffee
   brewing methods.
 
 # ── Languages ──────────────────────────────────────────────────────────
@@ -93,9 +93,9 @@ skills:
 
 # ── Experience ─────────────────────────────────────────────────────────
 experience:
-  - company: "Acme Corp"
-    role: "Senior Full-Stack Engineer"
-    period: "2022 – Present"
+  - company: "Infosys"
+    role: "BTP Architect"
+    period: "2013 – Present"
     description: |
       Led migration of monolithic Rails app to microservices.
       Reduced p99 latency by 60%. Mentored a team of 4 engineers.
@@ -161,7 +161,7 @@ projects:
 education:
   - institution: "University of California, Berkeley"
     degree: "B.S. Computer Science"
-    period: "2014 – 2018"
+    period: "2008 – 2012"
 
 # ── Certifications ─────────────────────────────────────────────────────
 certifications:
