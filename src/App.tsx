@@ -1,0 +1,84 @@
+import { useState, useEffect } from "react";
+import { Router, Route, Switch } from "wouter";
+import { useHashLocation } from "wouter/use-hash-location";
+import { PortfolioPage } from "@/pages/portfolio";
+import { ResumePage } from "@/pages/resume";
+import { CustomCursor } from "@/components/CustomCursor";
+import { SmoothScrollProvider } from "@/components/SmoothScroll";
+import { OpenToWorkBanner } from "@/components/OpenToWorkBanner";
+import { DemoBanner } from "@/components/DemoBanner";
+import { applyThemePalette } from "@/lib/themes";
+import { config } from "@/portfolio.config";
+
+const IS_DEMO = import.meta.env.VITE_DEMO_MODE === "true";
+
+function App() {
+  const [theme, setTheme] = useState<string>(() => {
+    const stored = localStorage.getItem("portfolio-theme");
+    if (stored) return stored;
+    if (config.defaultTheme === "system") {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    return config.defaultTheme;
+  });
+
+  const [demoBannerVisible, setDemoBannerVisible] = useState(
+    IS_DEMO && localStorage.getItem("git-vita-demo-dismissed") !== "1"
+  );
+  const [openToWorkVisible, setOpenToWorkVisible] = useState(config.openToWork);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const isDark = theme === "dark";
+    if (isDark) root.classList.add("dark");
+    else root.classList.remove("dark");
+    localStorage.setItem("portfolio-theme", theme);
+    applyThemePalette(config.colorPreset, isDark, config.customColors);
+  }, [theme]);
+
+  useEffect(() => {
+    applyThemePalette(config.colorPreset, theme === "dark", config.customColors);
+  }, []);
+
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+
+  // Each visible banner adds 40px to the top offset
+  const demoBannerHeight = demoBannerVisible ? 40 : 0;
+  const totalTopOffset = demoBannerHeight + (openToWorkVisible ? 40 : 0);
+
+  return (
+    <Router hook={useHashLocation}>
+      <Switch>
+        {/* Resume page */}
+        <Route path="/resume">
+          <CustomCursor />
+          <ResumePage theme={theme} onToggleTheme={toggleTheme} />
+        </Route>
+
+        {/* Portfolio page */}
+        <Route>
+          <SmoothScrollProvider>
+            <CustomCursor />
+            <DemoBanner onDismiss={() => setDemoBannerVisible(false)} />
+            <OpenToWorkBanner
+              onDismiss={() => setOpenToWorkVisible(false)}
+              topOffset={demoBannerHeight}
+            />
+            <div
+              className="transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ paddingTop: `${totalTopOffset}px` }}
+            >
+              <PortfolioPage
+                theme={theme}
+                onToggleTheme={toggleTheme}
+                topOffset={totalTopOffset}
+              />
+            </div>
+          </SmoothScrollProvider>
+        </Route>
+      </Switch>
+    </Router>
+  );
+}
+
+export default App;
